@@ -3,6 +3,15 @@
 本项目的重要变更都记录在这里。格式参照 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。最新版本在最前面。
 
+## [0.29.1] / [wikipali-workspace 0.4.0] - 2026-12-12
+
+### 变更
+- **评价标准：「多译」从 `error` 降为 `warning`**（wikipali-workspace）。为汉语通顺补出的主语、连接词不算多译；
+  「用 nissaya 审稿」表里「译文有、巴利原文没有」一行同步改为 `warning`。review 等 skill 按这份标准定级，
+  同样的译文今后报出的 error 会少一些。
+- **评估对勾的颜色说明改为五档**（wikipali，仅文档）：≥95 绿、≥90 蓝、≥75 紫、≥60 橙、其余红。
+  需要服务端同步上线新分档；在那之前阅读页仍按旧的三档（≥80 绿、≥60 橙、其余红）显示。
+
 ## [wikipali-workspace 0.3.0] - 2026-11-23
 
 ### 变更
