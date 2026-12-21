@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""在标准输出生成带参考资料信息的 WikiPali issue 正文。"""
+import argparse
+from pathlib import Path
+from uuid import UUID
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("body", type=Path, help="四项正文的 UTF-8 Markdown 草稿")
+    parser.add_argument("--source", nargs=3, action="append", required=True,
+                        metavar=("方法", "资料名称", "CHANNEL_UUID或-"),
+                        help="每份实际引用的资料传一次，无 channel 的资料用 -")
+    args = parser.parse_args()
+    sources = []
+    for method, name, uid in args.source:
+        if method not in ("参考译文", "nissaya", "巴利义注、复注", "字典"):
+            parser.error(f"未知审稿方式：{method}")
+        name = name.strip()
+        if not name or len(name.splitlines()) != 1:
+            parser.error("资料名称必须是单行非空文字")
+        if uid == "-":
+            if method in ("参考译文", "nissaya"):
+                parser.error(f"{method} 需要实际引用的 channel UUID")
+            source = f"- {method}｜{name}（无 channel）"
+        else:
+            try:
+                uid = str(UUID(uid))
+            except ValueError:
+                parser.error(f"无效的 channel UUID：{uid}")
+            source = f"- {method}｜channel：{name}｜UUID：{uid}"
+        if source not in sources:
+            sources.append(source)
+
+    try:
+        body = args.body.read_text(encoding="utf-8").rstrip()
+    except (OSError, UnicodeError) as exc:
+        parser.error(str(exc))
+    if not body:
+        parser.error("issue 正文为空")
+    if '审稿方式与参考资料' in body.splitlines():
+        parser.error("正文已含参考资料尾注，请使用原始四项正文")
+    print(body, "审稿方式与参考资料", sep="\n\n")
+    print(*sources, sep="\n")
+
+
+if __name__ == "__main__":
+    main()
