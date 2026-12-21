@@ -50,7 +50,7 @@ description: "Use this skill to revise an existing translation on WikiPali — a
 
 审稿意见有两种来源，用户说了哪个用哪个；都没说就先看 WikiPali 上有没有未关闭的 issue。
 
-- **审稿报告**（`review` 写的 markdown，默认在 `./reviews/`）：按「句 id ＋ 片段」定位到句子；
+- **审稿报告**（当前聊天中的报告，或用户提供的报告文件）：按「句 id ＋ 片段」定位到句子；
   「跨段一致性」一节也要落实——那是逐段看不见、只有 chunk 视野才有的发现。
 - **WikiPali 上的 issue**：
   ```bash
