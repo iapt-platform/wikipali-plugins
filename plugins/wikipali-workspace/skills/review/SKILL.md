@@ -1,6 +1,6 @@
 ---
 name: review
-description: "Use this skill to review, proofread or assess an existing translation of a Pali text on WikiPali — read the user-specified translation channel back chunk by chunk, check it against the Pali source using reference translations, Burmese nissaya, and commentaries, using dictionaries on request or when all three sources are missing for a sentence, grade each problem as error / warning / suggestion, report findings in chat, and upload issues or assessments only on explicit request. Trigger whenever the user asks to 审稿 / 校对 / 评审 / 检查译文 / 找译文的问题 / 评估译文 / 给译文打分 / check or grade a translation against the Pali. Does not modify the translation. Do not use for producing a new translation (translate skill), for applying review comments (revise skill), or for merely listing existing issues (wikipali write skill: discuss-range)."
+description: "Use this skill to review, proofread or assess an existing translation of a Pali text on WikiPali — read the user-specified translation channel back chunk by chunk, check it against the Pali source using reference translations, Burmese nissaya, and commentaries, consulting dictionaries on request, as a fallback, and for lexical disputes in a combined review, grade each problem as error / warning / suggestion, report findings in chat, and upload issues or assessments only on explicit request. Trigger whenever the user asks to 审稿 / 校对 / 评审 / 检查译文 / 找译文的问题 / 评估译文 / 给译文打分 / check or grade a translation against the Pali. Does not modify the translation. Do not use for producing a new translation (translate skill), for applying review comments (revise skill), or for merely listing existing issues (wikipali write skill: discuss-range)."
 ---
 
 # 审稿
@@ -34,7 +34,7 @@ description: "Use this skill to review, proofread or assess an existing translat
 
 ## 选择方法
 
-用户指定一种或几种方法时按指定范围审。默认综合审稿逐句使用可取得的参考译文、nissaya 和对应注释书。只有三类资料在该句均缺失时，才启用字典补审，并注明缺失情况。已有其中任何一类资料时，字典项记为不适用；用户明确要求查字典的除外。以下文件分别规定取什么资料、逐项查什么、怎样判断：
+用户指定一种或几种方法时按指定范围审。默认综合审稿逐句使用可取得的参考译文、nissaya 和对应注释书。单项阶段，字典用于用户指定或该句三类资料均缺的情形。进入综合判定后，每次都须读取对应注释书；凡有词义争议还须查字典。以下文件分别规定取什么资料、逐项查什么、怎样判断：
 
 - [参考译文](../../references/review-translations.md)
 - [nissaya](../../references/review-nissaya.md)
@@ -76,7 +76,7 @@ wikipali discuss-range <起始坐标> --to <结束段> --channel <被审译文ch
 
 ### 3. 汇总判断
 
-只要求单项审稿时，交付该方法的判断和建议。综合审稿先完成适用的单项检查，再按[综合审稿说明](../../references/review-overall.md)逐处衡量一致与分歧的证据，给出改译、保留或风格选项。同一问题只列一次。
+只要求单项审稿时，交付该方法的判断和建议。综合审稿先完成适用的单项检查，再按[综合审稿说明](../../references/review-overall.md)读取对应义注或复注原文，即使已做过注释书单项审稿也要核实；词义争议另查字典。逐处写出证据链，给出改译、保留或风格选项。同一问题只列一次。
 
 共同检查项：
 
@@ -104,7 +104,7 @@ wikipali discuss-range <起始坐标> --to <结束段> --channel <被审译文ch
   - {方法及检查项｜参考资料原文、释意与出处｜差异及判断依据｜结果｜已有 issue ID（如有）}
 
 ## 综合评价（综合审稿时填写）
-- {争议词句｜各来源的共识或分歧｜结合原文的判断｜具体修改建议或可选译法}
+- {争议词句与现译｜注释书原句及坐标｜词条及义项（涉及词义时）｜其余来源的共识或分歧｜结合原文的判断｜具体修改建议或可选译法}
 
 ## 跨段一致性
 - <巴利词>：§{段a} 译「A」，§{段b} 译「B」→ 建议统一为「A」，依据：<义注 / 术语表 / 出现次数>
